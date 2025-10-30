@@ -9,8 +9,8 @@ enabled: true
 models:
   # Primary model for reasoning and generation
   primary:
-    model_id: "google/gemini-2.5-flash"
-    provider: "openrouter"
+    model_id: "deepseek-ai/DeepSeek-V3.1-Terminus"
+    provider: "siliconflow"
     # Provider-specific model mappings for fallback
     provider_models:
       siliconflow: "Qwen/Qwen3-235B-A22B-Thinking-2507"
