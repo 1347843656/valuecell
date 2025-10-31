@@ -16,6 +16,7 @@ class ExchangeType(str, Enum):
 
     PAPER = "paper"  # Simulated trading
     BINANCE = "binance"  # Binance exchange
+    OKX = "okx"  # OKX exchange
     BYBIT = "bybit"  # Bybit exchange (future support)
     COINBASE = "coinbase"  # Coinbase (future support)
 

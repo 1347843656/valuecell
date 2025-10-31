@@ -168,6 +168,36 @@ class GoogleProvider(ModelProvider):
         )
 
 
+class AnthropicProvider(ModelProvider):
+    """Anthropic Claude model provider"""
+
+    def create_model(self, model_id: Optional[str] = None, **kwargs):
+        """Create Anthropic Claude model via agno"""
+        try:
+            from agno.models.anthropic import Claude
+        except ImportError:
+            raise ImportError(
+                "agno package not installed. Install with: pip install agno"
+            )
+
+        # Use provided model_id or default
+        model_id = model_id or self.config.default_model
+
+        # Merge parameters: provider defaults < kwargs
+        params = {**self.config.parameters, **kwargs}
+
+        logger.info(f"Creating Anthropic Claude model: {model_id}")
+
+        return Claude(
+            id=model_id,
+            api_key=self.config.api_key,
+            base_url=self.config.base_url,
+            temperature=params.get("temperature"),
+            max_tokens=params.get("max_tokens"),
+            top_p=params.get("top_p"),
+        )
+
+
 class AzureProvider(ModelProvider):
     """Azure OpenAI model provider"""
 
@@ -267,6 +297,7 @@ class ModelFactory:
     _providers: Dict[str, type[ModelProvider]] = {
         "openrouter": OpenRouterProvider,
         "google": GoogleProvider,
+        "anthropic": AnthropicProvider,
         "azure": AzureProvider,
         "siliconflow": SiliconFlowProvider,
     }
